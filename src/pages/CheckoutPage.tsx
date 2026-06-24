@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { CheckCircle, ArrowRight } from "lucide-react";
 import type { RootState } from "../store/AppStore";
 import { clearCart } from "../store/reduxSlices/CartSlice";
@@ -8,7 +8,7 @@ import { useToast } from "../context/ToastContext";
 
 const CheckoutPage = () => {
     const dispatch = useDispatch();
-    const navigate = useNavigate();
+
     const { showToast } = useToast();
     const cartItems = useSelector((state: RootState) => state.cart.cartItems);
     const [isOrderPlaced, setIsOrderPlaced] = useState(false);
